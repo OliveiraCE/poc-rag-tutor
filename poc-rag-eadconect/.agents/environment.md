@@ -39,14 +39,27 @@ Both directories may contain sensitive or generated data. Their contents should 
 
 The devcontainer configuration is one level above this project folder.
 
-If the workspace opens at `dev_conteiner`, install commands must reference:
+The Git root contains:
 
-```bash
-pip install -r poc-rag-eadconect/requirements.txt
+```text
+.devcontainer/
+poc-rag-eadconect/
 ```
 
-If the workspace opens at `poc-rag-eadconect`, use:
+The devcontainer is configured to open the workspace inside the application folder:
+
+```text
+/workspaces/${localWorkspaceFolderBasename}/poc-rag-eadconect
+```
+
+When running application commands from the PoC folder, use:
 
 ```bash
 pip install -r requirements.txt
+```
+
+When running dependency or Docker build commands from the Git root, reference the PoC path explicitly:
+
+```bash
+pip install -r poc-rag-eadconect/requirements.txt
 ```

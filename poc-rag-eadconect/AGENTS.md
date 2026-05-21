@@ -2,9 +2,11 @@
 
 ## Purpose
 
-This file is the entrypoint for agents working on this PoC.
+This file is the entrypoint for agents working on this PoC application.
 
 Use progressive documentation loading: read this file first, then open only the referenced Markdown files that are relevant to the current task. Do not load every document by default.
+
+The Git root is one level above this folder. For workspace-level context, devcontainer work, or Git workflow, read `../AGENTS.md` first.
 
 ## Project Summary
 
@@ -24,6 +26,7 @@ The intended architecture is RAG:
 - Do not print, commit, or expose values from `.env`.
 - Do not commit `chroma_db/` contents or user-provided materials in `data/materials/`.
 - Keep Portuguese as the default user-facing language.
+- Use Spec-Driven Development for meaningful behavior changes: write or update a small spec before changing code.
 - Keep the PoC simple and working before adding abstractions.
 - For RAG answers, use retrieved course context. If the material does not support the answer, say that the content was not found.
 - Preserve source metadata during ingestion: file name, page number, chunk index, and any known discipline or topic.
@@ -35,13 +38,14 @@ Load these files only when the task needs them:
 
 | Task Type | Read |
 | --- | --- |
-| Project overview, goals, non-goals, MVP scope | `docs/agents/project-context.md` |
-| Python, FastAPI, module layout, coding style | `docs/agents/backend-guidelines.md` |
-| Ingestion, embeddings, ChromaDB, retrieval, citations | `docs/agents/rag-guidelines.md` |
-| Google Gemini API usage, models, File Search tradeoffs | `docs/agents/google-gemini.md` |
-| Environment variables, secrets, local setup, devcontainer notes | `docs/agents/environment.md` |
-| Tests, manual verification, quality gates | `docs/agents/testing.md` |
-| Future frontend or student-facing UI decisions | `docs/agents/frontend-guidelines.md` |
+| Project overview, goals, non-goals, MVP scope | `.agents/project-context.md` |
+| SDD workflow, acceptance criteria, safe implementation rules | `.agents/sdd-guidelines.md` |
+| Python, FastAPI, module layout, coding style | `.agents/backend-guidelines.md` |
+| Ingestion, embeddings, ChromaDB, retrieval, citations | `.agents/rag-guidelines.md` |
+| Google Gemini API usage, models, File Search tradeoffs | `.agents/google-gemini.md` |
+| Environment variables, secrets, local setup, devcontainer notes | `.agents/environment.md` |
+| Tests, manual verification, quality gates | `.agents/testing.md` |
+| Future frontend or student-facing UI decisions | `.agents/frontend-guidelines.md` |
 
 If a task touches multiple areas, read the smallest set of files needed. Example: for a change to PDF ingestion with Gemini embeddings, read `project-context.md`, `backend-guidelines.md`, `rag-guidelines.md`, and `google-gemini.md`.
 
@@ -55,13 +59,14 @@ Use this structure as the default target:
 - `app/ingest.py`: material ingestion pipeline.
 - `app/rag.py`: retrieval and answer generation logic.
 - `app/schemas.py`: request and response models.
+- `docs/specs/`: SDD specifications for meaningful behavior changes.
 - `data/materials/`: source materials added by the user.
 - `chroma_db/`: local ChromaDB persistence.
-- `docs/agents/`: additional agent instructions loaded on demand.
+- `.agents/`: additional agent instructions loaded on demand.
 
 ## Baseline Commands
 
-Run commands from the project root:
+Run application commands from this folder, `poc-rag-eadconect/`:
 
 ```bash
 pip install -r requirements.txt
